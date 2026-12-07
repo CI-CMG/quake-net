@@ -12,6 +12,7 @@ public class KeySet implements Comparable<KeySet>{
   private List<String> childEventIds = new ArrayList<>(0);
   private boolean primary;
   private boolean eventError = false;
+  private String impactText;
 
   public void setDetailsKey(String detailsKey) {
     this.detailsKey = detailsKey;
@@ -64,6 +65,14 @@ public class KeySet implements Comparable<KeySet>{
     this.eventError = eventError;
   }
 
+  public String getImpactText() {
+    return impactText;
+  }
+
+  public void setImpactText(String impactText) {
+    this.impactText = impactText;
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -74,12 +83,12 @@ public class KeySet implements Comparable<KeySet>{
     }
     KeySet keySet = (KeySet) o;
     return Objects.equals(detailsKey, keySet.detailsKey) && Objects.equals(cdiKey, keySet.cdiKey) && Objects.equals(
-        childEventIds, keySet.childEventIds) && Objects.equals(eventId, keySet.eventId);
+        childEventIds, keySet.childEventIds) && Objects.equals(eventId, keySet.eventId) && Objects.equals(impactText, keySet.impactText);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(detailsKey, cdiKey, childEventIds);
+    return Objects.hash(detailsKey, cdiKey, childEventIds, impactText);
   }
 
   @Override

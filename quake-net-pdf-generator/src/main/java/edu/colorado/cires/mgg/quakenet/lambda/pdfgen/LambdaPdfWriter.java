@@ -19,11 +19,11 @@ import java.io.OutputStream;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map.Entry;
+import java.util.Optional;
 import java.util.Set;
 import software.amazon.awssdk.utils.StringUtils;
 
@@ -108,9 +108,12 @@ public class LambdaPdfWriter {
     for(QnEvent event:events) {
       StringBuilder sb = new StringBuilder();
       event.getComments().forEach(comment -> sb.append(comment).append("\n"));
-      if (event.getFeltDescription() != null && !event.getFeltDescription().isEmpty()) {
-        sb.append(event.getFeltDescription()).append("\n");
-      }
+
+      Optional.ofNullable(event.getFeltDescription())
+        .filter(StringUtils::isNotBlank)
+        .or(() -> Optional.ofNullable(event.getImpactText()))
+        .ifPresent(comment -> sb.append(comment).append("\n"));
+
       for (Entry<String, List<String>> entry : event.getOtherDescriptions().entrySet()) {
         for (String comment : entry.getValue()) {
           sb.append(entry.getKey()).append(": ").append(comment).append("\n");
