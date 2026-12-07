@@ -23,6 +23,7 @@ public class QnEvent {
   private String magnitudeType;
   private Instant originTime;
   private String feltDescription;
+  private String impactText;
   private String cdiGeoXml;
   private List<QnCdi> cdis = new ArrayList<>();
   private List<String> comments = new ArrayList<>();
@@ -157,6 +158,14 @@ public class QnEvent {
 
   public void setFeltDescription(String feltDescription) {
     this.feltDescription = feltDescription;
+  }
+
+  public String getImpactText() {
+    return impactText;
+  }
+
+  public void setImpactText(String impactText) {
+    this.impactText = impactText;
   }
 
   public List<QnCdi> getCdis() {
