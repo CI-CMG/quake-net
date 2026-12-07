@@ -1,6 +1,8 @@
 package edu.colorado.cires.mgg.quakenet.lambda.pdfgen;
 
 import edu.colorado.cires.mgg.quakenet.geojson.GeoJson;
+import edu.colorado.cires.mgg.quakenet.geojson.ImpactText;
+import edu.colorado.cires.mgg.quakenet.geojson.ImpactTextContent;
 import edu.colorado.cires.mgg.quakenet.model.QnCdi;
 import edu.colorado.cires.mgg.quakenet.model.QnEvent;
 import edu.colorado.cires.mgg.quakenet.s3.util.InfoFileS3Actions;
@@ -11,6 +13,7 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Iterator;
@@ -100,6 +103,9 @@ public class DataParser {
               keySet.setPrimary(geoJson.getProperties().getPrimary().equals(eventId));
               keySet.setChildEventIds(new ArrayList<>(ids));
               keySet.setEventError(false);
+
+              getImpactText(geoJson, eventId)
+                .ifPresent(keySet::setImpactText);
             } else if(file.equals(String.format("event-error-%s-%s.json.gz", date, eventId))) {
               keySet.setPrimary(false);
               keySet.setEventError(true);
@@ -143,7 +149,7 @@ public class DataParser {
     event.setCdis(cdis.subList(0, Math.min(MAX_CDIS, cdis.size())));
   }
 
-  public static QnEvent parseQuakeDetails(Quakeml quakeml) {
+  public static QnEvent parseQuakeDetails(Quakeml quakeml, KeySet keySet) {
 
     QnEvent qnEvent = new QnEvent();
 
@@ -213,6 +219,9 @@ public class DataParser {
 
       Optional<String> feltDescription = getFeltReport(descriptions);
       feltDescription.ifPresent(qnEvent::setFeltDescription);
+
+      Optional.ofNullable(keySet.getImpactText())
+          .ifPresent(qnEvent::setImpactText);
 
       setDescriptions(
           qnEvent,
@@ -369,6 +378,18 @@ public class DataParser {
 
   private static Optional<String> getEarthquakeName(List<EventDescription> descriptions) {
     return getDescriptionForType(descriptions, EventDescriptionType.EARTHQUAKE_NAME);
+  }
+
+  private static Optional<String> getImpactText(GeoJson geoJson, String eventId) {
+    return geoJson.getProperties().getProducts().getImpactText().stream()
+      .filter(impactText -> impactText.code().equals(eventId))
+      .map(ImpactText::contents)
+      .map(Map::entrySet)
+      .flatMap(Collection::stream)
+      .map(Entry::getValue)
+      .map(ImpactTextContent::bytes)
+      .map(text -> text.replace("\n", ""))
+      .reduce((a, b) -> a + '\n' + b);
   }
 
   private static Optional<String> getFeltReport(List<EventDescription> descriptions) {

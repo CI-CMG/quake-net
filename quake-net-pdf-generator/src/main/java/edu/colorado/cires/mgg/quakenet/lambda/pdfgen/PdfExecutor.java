@@ -75,7 +75,7 @@ public class PdfExecutor {
         } else {
           cdidata = Optional.empty();
         }
-        event = DataParser.parseQuakeDetails(quakeml);
+        event = DataParser.parseQuakeDetails(quakeml, keySet);
         cdidata.ifPresent(data -> DataParser.enrichCdi(event, data));
         if (keySet.isPrimary()) {
           event.setChildIds(keySet.getChildEventIds());
