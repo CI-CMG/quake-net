@@ -1,6 +1,5 @@
 package edu.colorado.cires.mgg.quakenet.lambda.eventgrabber;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import edu.colorado.cires.mgg.quakenet.message.EventDetailGrabberMessage;
 import edu.colorado.cires.mgg.quakenet.message.EventGrabberMessage;
 import edu.colorado.cires.mgg.quakenet.message.InfoFile;
@@ -10,6 +9,7 @@ import java.time.ZoneId;
 import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import tools.jackson.databind.ObjectMapper;
 
 public class EventDateGrabber {
 

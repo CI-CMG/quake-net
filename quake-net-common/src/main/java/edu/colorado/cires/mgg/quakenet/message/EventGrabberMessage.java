@@ -3,12 +3,12 @@ package edu.colorado.cires.mgg.quakenet.message;
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import java.time.Instant;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import tools.jackson.databind.annotation.JsonDeserialize;
 
 @JsonDeserialize(builder = EventGrabberMessage.Builder.class)
 public class EventGrabberMessage {

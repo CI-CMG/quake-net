@@ -7,7 +7,6 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import edu.colorado.cires.mgg.quakenet.geojson.GeoJson;
 import edu.colorado.cires.mgg.quakenet.message.InfoFile;
 import edu.colorado.cires.mgg.quakenet.message.ReportGenerateMessage;
@@ -37,6 +36,8 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.invocation.InvocationOnMock;
 import org.mockito.stubbing.Answer;
 import org.quakeml.xmlns.quakeml._1.Quakeml;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 
 class PdfExecutorTest {
   ObjectMapper objectMapper = ObjectMapperCreator.create();
@@ -99,7 +100,7 @@ class PdfExecutorTest {
         try (InputStream in = new GZIPInputStream(Files.newInputStream(path))) {
           try {
             return Optional.of(objectMapper.readValue(in, InfoFile.class));
-          } catch (IOException e) {
+          } catch (JacksonException e) {
             throw new IllegalStateException("Unable to parse infoFile", e);
           }
         }
@@ -115,7 +116,7 @@ class PdfExecutorTest {
         try (InputStream in = new GZIPInputStream(Files.newInputStream(path))) {
           try {
             return Optional.of(objectMapper.readValue(in, GeoJson.class));
-          } catch (IOException e) {
+          } catch (JacksonException e) {
             throw new IllegalStateException("Unable to parse geojson", e);
           }
         }

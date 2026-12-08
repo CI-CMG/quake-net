@@ -1,6 +1,5 @@
 package edu.colorado.cires.mgg.quakenet.lambda.pdfgen;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import edu.colorado.cires.cmg.s3out.S3ClientMultipartUpload;
 import edu.colorado.cires.mgg.quakenet.geojson.GeoJson;
 import edu.colorado.cires.mgg.quakenet.s3.util.S3FileUtilities;
@@ -12,6 +11,8 @@ import javax.xml.bind.JAXBException;
 import org.apache.commons.io.IOUtils;
 import org.quakeml.xmlns.quakeml._1.Quakeml;
 import software.amazon.awssdk.services.s3.S3Client;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 
 public class DataOperationsImpl implements DataOperations {
 
@@ -56,7 +57,7 @@ public class DataOperationsImpl implements DataOperations {
     return fileUploader.readFile(bucketName, key, in -> {
       try {
         return objectMapper.readValue(in, GeoJson.class);
-      } catch (IOException e) {
+      } catch (JacksonException e) {
         throw new IllegalStateException("Unable to parse geojson", e);
       }
     });

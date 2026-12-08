@@ -1,7 +1,5 @@
 package edu.colorado.cires.mgg.quakenet.lambda.eventdetailsgrabber;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import edu.colorado.cires.mgg.quakenet.geojson.GeoJson;
 import edu.colorado.cires.mgg.quakenet.message.EventDetailGrabberMessage;
 import java.io.IOException;
@@ -23,6 +21,8 @@ import org.apache.hc.core5.net.URIBuilder;
 import org.apache.hc.core5.util.Timeout;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 
 public class UsgsApiQueryier {
 
@@ -156,7 +156,7 @@ public class UsgsApiQueryier {
     GeoJson geoJson;
     try {
       geoJson = objectMapper.readValue(content, GeoJson.class);
-    } catch (JsonProcessingException e) {
+    } catch (JacksonException e) {
       throw new IllegalStateException("Unable to parse geojson", e);
     }
     return DataParser.parseCdiUrl(geoJson);

@@ -1,7 +1,5 @@
 package edu.colorado.cires.mgg.quakenet.s3.util;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import edu.colorado.cires.cmg.s3out.S3ClientMultipartUpload;
 import edu.colorado.cires.mgg.quakenet.message.InfoFile;
 import edu.colorado.cires.mgg.quakenet.message.ReportInfoFile;
@@ -12,6 +10,8 @@ import java.nio.charset.StandardCharsets;
 import java.util.Optional;
 import org.apache.commons.io.IOUtils;
 import software.amazon.awssdk.services.s3.S3Client;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 
 public class InfoFileS3ActionsImpl implements InfoFileS3Actions {
 
@@ -34,7 +34,7 @@ public class InfoFileS3ActionsImpl implements InfoFileS3Actions {
     return fileUploader.readFile(bucketName, key, in -> {
       try {
         return objectMapper.readValue(in, InfoFile.class);
-      } catch (IOException e) {
+      } catch (JacksonException e) {
         throw new IllegalStateException("Unable to read info data: " + bucketName + "/" + key, e);
       }
     });
@@ -45,7 +45,7 @@ public class InfoFileS3ActionsImpl implements InfoFileS3Actions {
     return fileUploader.readFile(bucketName, key, in -> {
       try {
         return objectMapper.readValue(in, ReportInfoFile.class);
-      } catch (IOException e) {
+      } catch (JacksonException e) {
         throw new IllegalStateException("Unable to read report info data: " + bucketName + "/" + key, e);
       }
     });
@@ -56,7 +56,7 @@ public class InfoFileS3ActionsImpl implements InfoFileS3Actions {
     String json;
     try {
       json = objectMapper.writeValueAsString(infoFile);
-    } catch (JsonProcessingException e) {
+    } catch (JacksonException e) {
       throw new IllegalStateException("Unable to serialize message: " + bucketName + "/" + key, e);
     }
 
@@ -78,7 +78,7 @@ public class InfoFileS3ActionsImpl implements InfoFileS3Actions {
     String json;
     try {
       json = objectMapper.writeValueAsString(infoFile);
-    } catch (JsonProcessingException e) {
+    } catch (JacksonException e) {
       throw new IllegalStateException("Unable to serialize message: " + bucketName + "/" + key, e);
     }
 

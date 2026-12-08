@@ -1,12 +1,12 @@
 package edu.colorado.cires.mgg.quakenet.util;
 
-import com.fasterxml.jackson.core.JsonGenerator;
-import com.fasterxml.jackson.databind.SerializerProvider;
-import com.fasterxml.jackson.databind.ser.std.StdSerializer;
-import java.io.IOException;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.Locale;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.JsonGenerator;
+import tools.jackson.databind.SerializationContext;
+import tools.jackson.databind.ser.std.StdSerializer;
 
 public class DoubleSerializer extends StdSerializer<Double> {
 
@@ -19,7 +19,7 @@ public class DoubleSerializer extends StdSerializer<Double> {
   }
 
   @Override
-  public void serialize(Double value, JsonGenerator gen, SerializerProvider provider) throws IOException {
+  public void serialize(Double value, JsonGenerator gen, SerializationContext ctxt) throws JacksonException {
     if (value == null) {
       gen.writeNull();
     } else {

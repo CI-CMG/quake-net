@@ -1,7 +1,5 @@
 package edu.colorado.cires.mgg.quakenet.lambda.initiator;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import edu.colorado.cires.cmg.s3out.MultipartUploadRequest;
 import edu.colorado.cires.cmg.s3out.S3ClientMultipartUpload;
 import edu.colorado.cires.cmg.s3out.S3OutputStream;
@@ -13,6 +11,8 @@ import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.zip.GZIPOutputStream;
 import org.apache.commons.io.IOUtils;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 
 public class InfoFileSaver {
 
@@ -29,7 +29,7 @@ public class InfoFileSaver {
     String json;
     try {
       json = objectMapper.writeValueAsString(infoFile);
-    } catch (JsonProcessingException e) {
+    } catch (JacksonException e) {
       throw new IllegalStateException("Unable to serialize message", e);
     }
 

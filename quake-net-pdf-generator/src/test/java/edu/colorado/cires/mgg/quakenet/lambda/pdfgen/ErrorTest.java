@@ -3,7 +3,6 @@ package edu.colorado.cires.mgg.quakenet.lambda.pdfgen;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import edu.colorado.cires.mgg.quakenet.geojson.GeoJson;
 import edu.colorado.cires.mgg.quakenet.message.InfoFile;
 import edu.colorado.cires.mgg.quakenet.message.ReportGenerateMessage;
@@ -28,6 +27,7 @@ import javax.xml.bind.JAXBException;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 import org.quakeml.xmlns.quakeml._1.Quakeml;
+import tools.jackson.databind.ObjectMapper;
 
 public class ErrorTest {
 
