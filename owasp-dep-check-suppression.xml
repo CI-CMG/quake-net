@@ -2,6 +2,14 @@
 <suppressions xmlns="https://jeremylong.github.io/DependencyCheck/dependency-suppression.1.3.xsd">
   <suppress>
     <notes><![CDATA[
+   file name: jaxb-impl-2.3.9.jar
+   reason: false positive for version 2.x
+   ]]></notes>
+    <packageUrl regex="true">^pkg:maven/com\.sun\.xml\.bind/jaxb-impl@.*$</packageUrl>
+    <vulnerabilityName>CVE-2026-92877</vulnerabilityName>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
    file name: jackson-core-2.17.0.jar
    ]]></notes>
     <packageUrl regex="true">^pkg:maven/com\.fasterxml\.jackson\.core/jackson\-core@.*$</packageUrl>
