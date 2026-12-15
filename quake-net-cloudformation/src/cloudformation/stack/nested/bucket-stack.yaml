@@ -98,7 +98,7 @@ Resources:
         S3Bucket: !Ref DeploymentBucketName
         S3Key: !Sub lambda/quake-net-custom-resource-${Version}-lambda.zip
       Handler: edu.colorado.cires.mgg.quakenet.lambda.cf.EmptyBucketLambda::handleRequest
-      Runtime: java11
+      Runtime: java21
       MemorySize: 512
       Timeout: 900
       Role: !GetAtt BucketDrainLambdaRole.Arn

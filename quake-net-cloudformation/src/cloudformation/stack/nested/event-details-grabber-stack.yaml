@@ -220,7 +220,7 @@ Resources:
         S3Bucket: !Ref DeploymentBucketName
         S3Key: !Sub lambda/quake-net-event-details-grabber-${Version}-lambda.zip
       Handler: edu.colorado.cires.mgg.quakenet.lambda.eventdetailsgrabber.EventDetailsGrabberLambda::handleRequest
-      Runtime: java11
+      Runtime: java21
       MemorySize: !Ref EventDetailsGrabberLambdaMemorySize
       Timeout: !Ref EventDetailsGrabberLambdaTimeout
       ReservedConcurrentExecutions: !Ref EventDetailsGrabberLambdaConcurrency
@@ -264,7 +264,7 @@ Resources:
         S3Bucket: !Ref DeploymentBucketName
         S3Key: !Sub lambda/quake-net-event-details-grabber-${Version}-lambda.zip
       Handler: edu.colorado.cires.mgg.quakenet.lambda.eventdetailsgrabber.EventDetailsGrabberDlqLambda::handleRequest
-      Runtime: java11
+      Runtime: java21
       MemorySize: !Ref EventDetailsGrabberDlqLambdaMemorySize
       Timeout: !Ref EventDetailsGrabberDlqLambdaTimeout
       ReservedConcurrentExecutions: !Ref EventDetailsGrabberDlqLambdaConcurrency

@@ -126,7 +126,7 @@ Resources:
         S3Bucket: !Ref DeploymentBucketName
         S3Key: !Sub lambda/quake-net-report-initiator-${Version}-lambda.zip
       Handler: edu.colorado.cires.mgg.quakenet.lambda.reportinit.ReportInitiatorLambda::handleRequest
-      Runtime: java11
+      Runtime: java21
       MemorySize: !Ref ReportInitiatorLambdaMemorySize
       Timeout: !Ref ReportInitiatorLambdaTimeout
       ReservedConcurrentExecutions: !Ref ReportInitiatorLambdaConcurrency
