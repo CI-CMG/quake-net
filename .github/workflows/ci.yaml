@@ -33,7 +33,7 @@ jobs:
           mvn dependency:list | grep 'SNAPSHOT:compile' > dependencies.txt || true
           mvn -q -Dexec.executable='echo' -Dexec.args='${project.groupId}:${project.artifactId}:${project.packaging}:${project.version}' exec:exec | grep :jar: > artifacts.txt
           echo "{\"event_type\":\"update-dependencies\",\"client_payload\":{\"project\":\"${{ github.event.repository.name }}:${{ github.head_ref || github.ref_name }}\",\"artifacts\":\"$( cat artifacts.txt | awk -v ORS='\\n' '1' )\",\"dependencies\":\"$( cat dependencies.txt | awk -v ORS='\\n' '1' )\"}}" > dependency-action.json
-          curl -n "https://api.github.com/repos/CI-CMG/maven-dependency-build/dispatches" \
+          curl --netrc-optional "https://api.github.com/repos/CI-CMG/maven-dependency-build/dispatches" \
           --header 'Accept: application/vnd.github+json' \
           --header "Authorization: token ${{ secrets.RELEASE_PAT }}" \
           --data @dependency-action.json
